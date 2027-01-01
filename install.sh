@@ -75,7 +75,7 @@ say ""
 say "hn-commander $(cat "$HN_HOME/VERSION") installed -> $HN_HOME"
 say "  Claude Code : /hn-setup , /hn-mod-role"
 say "  Codex       : \$hn-setup , \$hn-mod-role"
-say "  Terminal    : hn-commander --version$path_note"
+say "  Terminal    : hn-commander --version , --update$path_note"
 say ""
 for c in claude codex git; do
   if command -v "$c" >/dev/null 2>&1; then say "  [ok]      $c"; else say "  [missing] $c  (needed only if you use it)"; fi
