@@ -80,6 +80,17 @@ perm_of() {
 
 codex_sandbox() { [ "$(kv_get "$ROLES_FILE" codex_sandbox)" = full ] && echo full || echo auto; }
 
+is_windows() { case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) return 0 ;; *) return 1 ;; esac; }
+# Windows: Microsoft Store판 pwsh.exe는 앱 실행 별칭이라 Codex 샌드박스에서 실행이 거부된다(CreateProcessAsUserW failed: 5).
+# Codex에 딸려 온 일반 pwsh를 먼저 찾게 하고, 없으면 별칭 폴더를 빼서 Windows 기본 powershell.exe를 쓰게 한다. 다른 OS는 그대로
+codex_path() {
+  local d
+  is_windows || { printf '%s' "$PATH"; return; }
+  d="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell"
+  if [ -x "$d/pwsh.exe" ]; then printf '%s' "$d:$PATH"
+  else printf '%s' "$PATH" | tr ':' '\n' | grep -vi '/Microsoft/WindowsApps/*$' | paste -sd: -; fi
+}
+
 cmd_codex_sandbox() {
   need_roles
   case "${1:-}" in
@@ -346,6 +357,9 @@ cmd_delegate() {
     if [ "$perm" != edit+exec ]; then
       echo "- 빌드·테스트·앱 실행은 하지 않는다(이 역할 권한 밖). 확인에 필요한 명령은 결과에 '돌릴 명령: <명령> (실행 안 함)'으로 적는다. 실행은 진행 중인 에이전트가 한다"
     fi
+    if [ "$agent" = codex ] && is_windows; then
+      echo "- 파일은 rg -n \"^\" <파일>, 검색은 rg, 변경은 git diff 로 읽는다. Get-Content나 파이프(|)를 거치면 한글이 깨질 수 있다. 명령은 && 로 잇지 말고 따로 실행한다"
+    fi
     [ "$role" = reviewer ] && echo "- 첫 줄에 반드시 '결과: 문제 없음' 또는 '결과: 문제 있음' 중 하나를 쓴다"
     echo "- 마지막 답은 역할 파일의 출력 형식대로 짧게 쓴다"
     echo "</hn-delegated>"
@@ -357,9 +371,13 @@ cmd_delegate() {
       command -v codex >/dev/null 2>&1 || die "codex CLI를 찾을 수 없습니다"
       if [ "$(codex_sandbox)" = full ]; then sb=danger-full-access
       else case "$perm" in read-only) sb=read-only ;; *) sb=workspace-write ;; esac; fi
-      HN_DELEGATED=1 codex exec -s "$sb" --skip-git-repo-check -C "$ROOT" -o "$out" - \
+      cx="$(command -v codex)"  # PATH를 바꾸기 전에 찾아 둔다 (codex도 별칭 폴더에 있을 수 있음)
+      # 샌드박스를 풀었으면 별칭도 실행되므로 PATH를 그대로 둔다
+      if [ "$sb" = danger-full-access ]; then p="$PATH"; else p="$(codex_path)"; fi
+      HN_DELEGATED=1 PATH="$p" "$cx" exec -s "$sb" --skip-git-repo-check -C "$ROOT" -o "$out" - \
         < "$STATE/results/.prompt.txt" > "$errlog" 2>&1
-      rc=$? ;;
+      rc=$?
+      if grep -q 'unified exec process: Create[P]rocessAsUserW' "$errlog"; then echo "[$role] 주의: Codex 샌드박스가 명령 실행을 거부한 기록이 있음. 결과를 그대로 믿지 말 것 ($errlog)" >&2; fi ;;
     claude)
       command -v claude >/dev/null 2>&1 || die "claude CLI를 찾을 수 없습니다"
       ro='Read,Grep,Glob,Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git show:*)'
