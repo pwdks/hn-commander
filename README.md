@@ -49,13 +49,7 @@ curl -fsSL https://raw.githubusercontent.com/pwdks/hn-commander/main/install.sh 
 | 처음 세팅 | `/hn-setup` | `$hn-setup` |
 | 역할 배정 바꾸기 | `/hn-mod-role` | `$hn-mod-role` |
 
-설치된 버전은 아무 폴더에서나 터미널에 이렇게 치면 나옵니다. (설치 직후 안 되면 터미널을 새로 여세요)
-
-```
-hn-commander --version
-```
-
-이 명령을 쓸 수 있게 설치 스크립트가 `~/.hn-commander/bin`을 PATH에 더합니다. (Windows: 사용자 PATH, macOS: `~/.zshrc` 등 셸 설정 파일에 한 줄)
+설치하면 터미널에서 `hn-commander` 명령도 쓸 수 있습니다. → [💻 터미널 명령어](#-터미널-명령어)
 
 ### 🔄 업데이트
 
@@ -100,6 +94,35 @@ curl -fsSL https://raw.githubusercontent.com/pwdks/hn-commander/main/install.sh 
 ```
 PATH에 더한 항목도 함께 지웁니다. 프로젝트 안의 `.harness/`, `CLAUDE.md` 등은 지우지 않습니다. `~/.codex/AGENTS.md`의 언어 구역은 지우고, Claude Code의 `"language"` 설정은 남겨 둡니다(필요 없으면 `~/.claude/settings.json`에서 그 줄을 지우세요).
 </details>
+
+---
+
+## 💻 터미널 명령어
+
+아무 폴더에서나 쓸 수 있습니다. Windows(PowerShell · cmd · Git Bash)와 macOS에서 똑같이 칩니다.
+
+| 명령 | 하는 일 |
+|---|---|
+| `hn-commander --version` | 설치된 버전을 보여 줍니다 (`-v`도 같음) |
+| `hn-commander --update` | 최신 버전으로 업데이트합니다. 세팅해 둔 프로젝트도 모두 함께 바뀝니다 (0.1.8부터) |
+| `hn-commander --help` | 사용법을 보여 줍니다 (`-h`도 같음) |
+
+**버전 확인**
+```
+> hn-commander --version
+hn-commander 0.1.8
+```
+
+**업데이트**
+```
+> hn-commander --update
+```
+끝나면 Claude Code / Codex를 다시 켜세요. 무엇이 바뀌고 무엇이 그대로인지는 [🔄 업데이트](#-업데이트)에 있습니다.
+
+> **명령을 찾을 수 없거나 `unknown option: --update`라고 나오면** [설치 명령](#-설치)을 한 번 다시 실행하고 터미널을 새로 여세요.
+
+- 설치 스크립트가 `~/.hn-commander/bin`을 PATH에 더해서 쓸 수 있는 명령입니다. (Windows: 사용자 PATH, macOS: `~/.zshrc` 등 셸 설정 파일에 한 줄)
+- `--version`은 내 컴퓨터에 설치된 버전입니다. 프로젝트에 적용된 버전은 그 프로젝트의 `.harness/VERSION`에 있습니다.
 
 ---
 
@@ -259,13 +282,7 @@ bash .harness/bin/hn.sh update    # 이 프로젝트만 설치된 최신 버전�
 ```
 Windows PowerShell에서는 `.harness\bin\hn.cmd roles` 처럼 씁니다.
 
-설치된 hn-commander 버전 확인과 업데이트는 프로젝트와 상관없이 아무 폴더에서나 할 수 있습니다. (Windows·macOS 공통)
-
-```bash
-hn-commander --version            # 예: hn-commander 0.1.8 (-v 도 같음)
-hn-commander --update             # 최신 버전으로 업데이트 (0.1.8부터)
-```
-프로젝트에 적용된 버전은 그 프로젝트의 `.harness/VERSION`에 있습니다. 명령을 찾을 수 없다고 나오면 [설치 명령](#-설치)을 다시 실행하고 터미널을 새로 여세요.
+버전 확인과 업데이트는 [💻 터미널 명령어](#-터미널-명령어)를 보세요.
 
 ---
 
