@@ -59,7 +59,13 @@ hn-commander --version
 
 ### 🔄 업데이트
 
-**위의 설치 명령을 다시 실행하면 끝입니다.** 내 컴퓨터의 hn-commander와 함께, 세팅해 둔 프로젝트 전부가 최신 버전으로 바뀝니다. 그다음 Claude Code / Codex를 다시 켜세요.
+아무 폴더에서나 터미널에 이렇게 치면 끝입니다. (0.1.8부터, Windows·macOS 공통)
+
+```
+hn-commander --update
+```
+
+0.1.7 이하이거나 명령을 찾을 수 없다고 나오면 [설치 명령](#-설치)을 다시 실행하세요. 하는 일은 같습니다. 내 컴퓨터의 hn-commander와 함께, 세팅해 둔 프로젝트 전부가 최신 버전으로 바뀝니다. 그다음 Claude Code / Codex를 다시 켜세요.
 
 ```
 hn-commander 0.1.2 installed -> C:\Users\me\.hn-commander
@@ -253,10 +259,11 @@ bash .harness/bin/hn.sh update    # 이 프로젝트만 설치된 최신 버전�
 ```
 Windows PowerShell에서는 `.harness\bin\hn.cmd roles` 처럼 씁니다.
 
-설치된 hn-commander 버전은 프로젝트와 상관없이 아무 폴더에서나 볼 수 있습니다. (0.1.7부터, Windows·macOS 공통)
+설치된 hn-commander 버전 확인과 업데이트는 프로젝트와 상관없이 아무 폴더에서나 할 수 있습니다. (Windows·macOS 공통)
 
 ```bash
-hn-commander --version            # 예: hn-commander 0.1.7 (-v 도 같음)
+hn-commander --version            # 예: hn-commander 0.1.8 (-v 도 같음)
+hn-commander --update             # 최신 버전으로 업데이트 (0.1.8부터)
 ```
 프로젝트에 적용된 버전은 그 프로젝트의 `.harness/VERSION`에 있습니다. 명령을 찾을 수 없다고 나오면 [설치 명령](#-설치)을 다시 실행하고 터미널을 새로 여세요.
 

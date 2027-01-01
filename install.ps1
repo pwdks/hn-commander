@@ -79,7 +79,7 @@ Write-Host ''
 Write-Host "hn-commander $ver installed -> $HnHome"
 Write-Host '  Claude Code : /hn-setup , /hn-mod-role'
 Write-Host '  Codex       : $hn-setup , $hn-mod-role'
-Write-Host '  Terminal    : hn-commander --version'
+Write-Host '  Terminal    : hn-commander --version , --update'
 Write-Host ''
 $gitBash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
 if (Test-Path $gitBash) { Write-Host '  [ok]      Git Bash' } else { Write-Host '  [missing] Git Bash  (required: install Git for Windows)' }
