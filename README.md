@@ -253,6 +253,13 @@ bash .harness/bin/hn.sh update    # 이 프로젝트만 설치된 최신 버전�
 ```
 Windows PowerShell에서는 `.harness\bin\hn.cmd roles` 처럼 씁니다.
 
+설치된 hn-commander 버전은 프로젝트와 상관없이 아무 폴더에서나 볼 수 있습니다. (0.1.7부터, Windows·macOS 공통)
+
+```bash
+hn-commander --version            # 예: hn-commander 0.1.7 (-v 도 같음)
+```
+프로젝트에 적용된 버전은 그 프로젝트의 `.harness/VERSION`에 있습니다. 명령을 찾을 수 없다고 나오면 [설치 명령](#-설치)을 다시 실행하고 터미널을 새로 여세요.
+
 ---
 
 ## ❓ 자주 묻는 것
