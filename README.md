@@ -264,7 +264,7 @@ Codex는 프로젝트 훅을 처음 한 번 신뢰(trust)해야 실행합니다.
 <details>
 <summary><b>Codex에 넘긴 단계가 빌드·테스트를 못 돌려요 (sandbox blocked)</b></summary>
 
-넘겨받은 Codex는 샌드박스 안에서 실행됩니다. Windows에서는 이 샌드박스가 빌드 도구(예: Unreal `Build.bat`의 dotnet)나 셸 실행 자체를 `액세스가 거부되었습니다`로 막을 수 있습니다.
+넘겨받은 Codex는 샌드박스 안에서 실행됩니다. Windows에서는 이 샌드박스가 빌드 도구(예: Unreal `Build.bat`의 dotnet)를 `액세스가 거부되었습니다`로 막을 수 있습니다. Microsoft Store판 PowerShell 때문에 `git diff` 같은 명령까지 모두 거부되던 문제(`CreateProcessAsUserW failed: 5`)는 0.1.6에서 해결됐습니다. [🔄 업데이트](#-업데이트)하세요.
 
 - **tester · reviewer 등 실행 권한이 없는 역할**은 원래 실행하지 않습니다. 테스트를 쓰고 돌릴 명령을 적어 주면, 진행 중인 에이전트가 직접 실행합니다. 따로 할 일은 없습니다.
 - **debugger · integrator · optimizer를 Codex에 맡겼고 빌드까지 시키고 싶다면** 샌드박스를 풀 수 있습니다: `/hn-mod-role` → "위임받은 Codex 샌드박스 풀기", 또는 `bash .harness/bin/hn.sh codex-sandbox full` (되돌리기: `auto`). 이때 Codex 쪽의 커밋·푸시·삭제는 지시문으로만 막습니다.
