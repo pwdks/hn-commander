@@ -49,6 +49,14 @@ curl -fsSL https://raw.githubusercontent.com/pwdks/hn-commander/main/install.sh 
 | 처음 세팅 | `/hn-setup` | `$hn-setup` |
 | 역할 배정 바꾸기 | `/hn-mod-role` | `$hn-mod-role` |
 
+설치된 버전은 아무 폴더에서나 터미널에 이렇게 치면 나옵니다. (설치 직후 안 되면 터미널을 새로 여세요)
+
+```
+hn-commander --version
+```
+
+이 명령을 쓸 수 있게 설치 스크립트가 `~/.hn-commander/bin`을 PATH에 더합니다. (Windows: 사용자 PATH, macOS: `~/.zshrc` 등 셸 설정 파일에 한 줄)
+
 ### 🔄 업데이트
 
 **위의 설치 명령을 다시 실행하면 끝입니다.** 내 컴퓨터의 hn-commander와 함께, 세팅해 둔 프로젝트 전부가 최신 버전으로 바뀝니다. 그다음 Claude Code / Codex를 다시 켜세요.
@@ -84,7 +92,7 @@ hn-commander 0.1.2 (최신): /c/Users/me/dev/other-app
 # macOS
 curl -fsSL https://raw.githubusercontent.com/pwdks/hn-commander/main/install.sh | bash -s -- --uninstall
 ```
-프로젝트 안의 `.harness/`, `CLAUDE.md` 등은 지우지 않습니다. `~/.codex/AGENTS.md`의 언어 구역은 지우고, Claude Code의 `"language"` 설정은 남겨 둡니다(필요 없으면 `~/.claude/settings.json`에서 그 줄을 지우세요).
+PATH에 더한 항목도 함께 지웁니다. 프로젝트 안의 `.harness/`, `CLAUDE.md` 등은 지우지 않습니다. `~/.codex/AGENTS.md`의 언어 구역은 지우고, Claude Code의 `"language"` 설정은 남겨 둡니다(필요 없으면 `~/.claude/settings.json`에서 그 줄을 지우세요).
 </details>
 
 ---

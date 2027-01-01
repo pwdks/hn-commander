@@ -10,8 +10,25 @@ $HnHome = if ($env:HN_HOME) { $env:HN_HOME } else { Join-Path $env:USERPROFILE '
 $Skills = @('hn-setup', 'hn-mod-role')
 $SkillDirs = @((Join-Path $env:USERPROFILE '.claude\skills'), (Join-Path $env:USERPROFILE '.agents\skills'))  # Claude Code, Codex
 
+$BinDir = Join-Path $HnHome 'bin'   # the hn-commander command
+
+# Add/remove $BinDir in the user PATH. Uses the registry directly so that %VAR% entries stay unexpanded.
+function Set-HnUserPath([bool]$Add) {
+  $key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
+  try {
+    $old = [string]$key.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
+    $has = @($old -split ';') -contains $BinDir
+    if ($Add -eq $has) { return }
+    if ($Add) { $new = if ($old) { $old.TrimEnd(';') + ';' + $BinDir } else { $BinDir } }
+    else { $new = @($old -split ';' | Where-Object { $_ -ne $BinDir }) -join ';' }
+    $key.SetValue('Path', $new, [Microsoft.Win32.RegistryValueKind]::ExpandString)
+  } finally { $key.Close() }
+  [Environment]::SetEnvironmentVariable('HN_COMMANDER_PATH_REFRESH', $null, 'User')   # tells Windows that the environment changed
+}
+
 if ($Uninstall) {
   foreach ($d in $SkillDirs) { foreach ($s in $Skills) { $p = Join-Path $d $s; if (Test-Path $p) { Remove-Item $p -Recurse -Force } } }
+  Set-HnUserPath $false
   if (Test-Path $HnHome) { Remove-Item $HnHome -Recurse -Force }
   $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE '.codex' }
   $codexAgents = Join-Path $codexHome 'AGENTS.md'
@@ -54,11 +71,15 @@ try {
   Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 }
 
+Set-HnUserPath $true
+if (@($env:Path -split ';') -notcontains $BinDir) { $env:Path = $env:Path.TrimEnd(';') + ';' + $BinDir }   # this window too
+
 $ver = (Get-Content (Join-Path $HnHome 'VERSION') -Raw).Trim()
 Write-Host ''
 Write-Host "hn-commander $ver installed -> $HnHome"
 Write-Host '  Claude Code : /hn-setup , /hn-mod-role'
 Write-Host '  Codex       : $hn-setup , $hn-mod-role'
+Write-Host '  Terminal    : hn-commander --version'
 Write-Host ''
 $gitBash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
 if (Test-Path $gitBash) { Write-Host '  [ok]      Git Bash' } else { Write-Host '  [missing] Git Bash  (required: install Git for Windows)' }
